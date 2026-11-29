@@ -92,7 +92,7 @@ Partir de `Buitres_v2.xlsx` (provisto por la usuaria, hay que agregarlo a `data/
 | Nivel | Regla |
 |---|---|
 | ERROR | hojas/columnas faltantes; tipos inválidos; ids duplicados; FK rotas (jugador inexistente, partido inexistente); `(id_partido, jugador)` duplicado; `nro_gol` repetido o no consecutivo; tipo/fuente fuera de `listas`; goleador/asistidor en GC; goleador/asistidor que no figura en la alineación de ese partido; fecha inválida; `marcador_tras_gol` que llega como fecha (autoformato); `nombre_mostrar` duplicado |
-| WARNING | goles GF/GC cargados ≠ `gf`/`gc` del partido (`goles_completos: false` en ese partido); partido con < 7 o > 11 jugadores; link descartado; fuente `"Sin dato"` (contar); jugador en `jugadores` sin ninguna alineación |
+| WARNING | goles GF/GC cargados ≠ `gf`/`gc` del partido (`goles_completos: false` en ese partido); partido con < 7 o > 11 jugadores; link descartado; jugador en `jugadores` sin ninguna alineación |
 
 **Contrato del JSON** (`meta.schema_version = 1`, cambiarlo ante cualquier cambio incompatible):
 
@@ -152,7 +152,7 @@ site/
 2. **Tabla de jugadores** (ordenable por columna, sticky header + primera columna en mobile): PJ, G, A, G+A, TA, TR, G/PJ, (G+A)/PJ, % de goles del equipo, veces que hizo el 1º gol del equipo. Luego se agregaron "Media gol." (G / PJ) y "Media influencias" ((G+A) / PJ); el opcional "G cada x min" con `MINUTOS_PARTIDO` se descartó (ver DECISIONS.md).
 3. **Partidos:** lista con fecha, rival, tipo, marcador, resultado, link a video; al expandir, alineación y goles. Partidos con `goles_completos: false` llevan un aviso visible.
 4. **Ficha de jugador:** al clickear un jugador, los partidos en los que hizo gol y/o asistencia.
-5. **Gráficos:** evolución GF/GC por partido; ranking de goleadores y de G+A; fuente de los goles GF vs GC (con "Sin dato" visible); goles por tiempo (1T vs 2T).
+5. **Gráficos:** evolución GF/GC por partido; ranking de goleadores y de G+A; fuente de los goles GF vs GC (sin la barra "Sin dato"); goles por tiempo (1T vs 2T).
 6. **Dúos asistidor→goleador** (del backlog de la usuaria): ranking de pares con cantidad de goles y heatmap. Red de círculos (grafo) solo como extra al final.
 
 Estados vacíos claros (filtros sin resultados), carga de `data.json` con manejo de error, y pie con `meta.generated_at` y cantidad de warnings.

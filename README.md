@@ -33,7 +33,7 @@ python export_data.py data/Buitres_v3.xlsx --out site/data/data.json
 Lee `Buitres_v3.xlsx`, valida y escribe `site/data/data.json` (no se versiona, se genera).
 Si hay algún **ERROR** de validación (datos rotos: FK, duplicados, fuera de enum, etc.) no
 escribe nada y corta con exit 1 — hay que corregir el dato en el Excel/Sheet, no el script.
-Los **WARNING** (partido incompleto, fuente "Sin dato", etc.) se imprimen y quedan en
+Los **WARNING** (partido incompleto, link descartado, etc.) se imprimen y quedan en
 `meta.warnings` del JSON; el export sigue.
 
 ## Fase 3 — ver el sitio local

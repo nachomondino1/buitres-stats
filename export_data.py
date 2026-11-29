@@ -375,6 +375,9 @@ def validar(tablas):
     fuera = g.loc[~g["tipo_gol"].isin(schema.TIPOS_GOL), ["id_partido", "tipo_gol"]].values.tolist()
     if fuera:
         errores.append(f"goles.tipo_gol fuera de {schema.TIPOS_GOL}: {fuera}")
+    # fuente es opcional: atribuirla es subjetivo (¿tiro libre o rebote?), así
+    # que vacío = "Sin dato". Solo un valor cargado que no está en la lista es error.
+    g["fuente"] = g["fuente"].where(g["fuente"].notna(), "Sin dato")
     fuera = g.loc[~g["fuente"].isin(fuentes_validas), ["id_partido", "fuente"]].values.tolist()
     if fuera:
         errores.append(f"goles.fuente fuera de listas: {fuera}")
@@ -430,11 +433,6 @@ def validar(tablas):
     descartados += g["link"].apply(lambda x: x is not None and not es_link_valido(x)).sum()
     if descartados:
         warnings.append(f"{descartados} link(s) descartado(s) (no empiezan con http(s)://)")
-
-    sin_dato_gf = int((g[(g["tipo_gol"] == "GF")]["fuente"] == "Sin dato").sum())
-    sin_dato_gc = int((g[(g["tipo_gol"] == "GC")]["fuente"] == "Sin dato").sum())
-    if sin_dato_gf or sin_dato_gc:
-        warnings.append(f"goles con fuente 'Sin dato': {sin_dato_gf} GF, {sin_dato_gc} GC")
 
     jugados = set(a["jugador"])
     sin_alineacion = j.loc[~j["nombre_mostrar"].isin(jugados), "nombre_mostrar"].tolist()

@@ -102,7 +102,8 @@ export function dibujarRanking(canvas, filasJugadores) {
 }
 
 export function dibujarFuenteGoles(canvas, fuentePorTipo) {
-  const fuentes = [...new Set([...Object.keys(fuentePorTipo.GF), ...Object.keys(fuentePorTipo.GC)])];
+  // "Sin dato" no es una fuente: atribuirla es opcional, no se grafica.
+  const fuentes = [...new Set([...Object.keys(fuentePorTipo.GF), ...Object.keys(fuentePorTipo.GC)])].filter((f) => f !== "Sin dato");
   redibujar(canvas, {
     type: "bar",
     data: {

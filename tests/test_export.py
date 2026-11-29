@@ -249,10 +249,16 @@ def test_warning_link_descartado(workbook_path):
     assert data["partidos"][0]["link_video"] is None
 
 
-def test_warning_fuente_sin_dato(workbook_path):
-    goles = [dict(GOLES_BASE[0], fuente="Sin dato")]
+def test_fuente_vacia_es_opcional_y_se_exporta_como_sin_dato(workbook_path):
+    goles = [dict(GOLES_BASE[0], fuente=None)]
     data = exportar(workbook_path(goles=goles))
-    assert any("Sin dato" in w for w in data["meta"]["warnings"])
+    assert data["goles"][0]["fuente"] == "Sin dato"
+    assert not any("fuente" in w for w in data["meta"]["warnings"])
+
+
+def test_fuente_cargada_fuera_de_lista_sigue_siendo_error(workbook_path):
+    goles = [dict(GOLES_BASE[0], fuente="Inventada")]
+    esperar_error(workbook_path(goles=goles), "goles.fuente fuera de listas")
 
 
 def test_warning_jugador_sin_alineacion(workbook_path):
