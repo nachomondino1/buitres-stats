@@ -647,7 +647,7 @@ function renderInicio(cont, ids) {
           <p class="inicio-hero__sub">Todos nuestros partidos, goles y estadísticas, en un solo lugar.</p>
         </div>
         <div class="inicio-hero__botones">
-          <button type="button" class="boton-cta" data-scroll-a="seccion-partidos-video">▶ Ver los partidos</button>
+          <button type="button" class="boton-cta" data-ir-vista="equipo">🛡️ Ver equipo</button>
           <button type="button" class="boton-cta boton-cta--sec" data-ir-vista="jugadores">👥 Ver jugadores</button>
         </div>
       </div>
