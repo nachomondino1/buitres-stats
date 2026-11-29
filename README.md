@@ -52,7 +52,8 @@ específico se puede compartir tal cual.
 Después de cada partido:
 
 1. Cargar el partido (resultado, alineación y goles) en el Google Sheet.
-2. Correr "Sync data" (Actions → Sync data → Run workflow). Es una sola corrida que:
+2. Esperar a la corrida automática (domingo y lunes de marzo a diciembre, solo publica si algo cambió) o
+   correr "Sync data" a mano (Actions → Sync data → Run workflow). Es una sola corrida que:
    1. trae de la API de North Champ la tabla de cada torneo y el próximo partido del equipo
       con los resultados del rival (`scripts/actualizar_torneos.py`);
    2. exporta el Sheet a `site/data/data.json`;

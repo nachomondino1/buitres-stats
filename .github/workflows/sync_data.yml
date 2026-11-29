@@ -4,12 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch: {}
-  # Sin cron: el equipo juega solo los sábados, así que un disparo diario (o
-  # cualquier cadencia fija) corre en vacío casi siempre. Mientras la carga de
-  # partidos sea manual, actualizar el sitio también es manual: después de
-  # cargar un partido en el Sheet, "Run workflow" en la pestaña Actions (ver
-  # README). Si el ritmo de carga cambia, se puede agregar `schedule:` de
-  # nuevo (por ejemplo, un cron semanal los sábados a la noche).
+  # Marzo-diciembre (el torneo arranca a fines de marzo y termina a
+  # principios de diciembre). Corre domingo y lunes a la madrugada de Argentina
+  # (06:00 UTC), después del partido del sábado. Si el data.json nuevo es igual
+  # al publicado, no publica (ver paso "¿Cambió algo?"). Fuera de temporada, o
+  # para publicar a mano, "Run workflow" en la pestaña Actions.
+  schedule:
+    - cron: "0 6 * 3-12 0,1"
 
 permissions:
   contents: read
@@ -73,9 +74,26 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: python export_data.py --backend gsheets --out site/data/data.json
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # Solo en la corrida programada: si el data.json nuevo (Sheet + torneos)
+      # es igual al publicado, se saltan los pasos de publicación. Un push o un
+      # "Run workflow" publican siempre (puede haber cambiado el código del sitio).
+      - name: ¿Cambió algo?
+        id: cambio
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/hay_cambios.py site/data/data.json \
+              "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/data.json" >> "$GITHUB_OUTPUT"
+          else
+            echo "cambio=true" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+
+      - if: steps.cambio.outputs.cambio == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.cambio.outputs.cambio == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - id: deployment
+        if: steps.cambio.outputs.cambio == 'true'
         uses: actions/deploy-pages@v4
