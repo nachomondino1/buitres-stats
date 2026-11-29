@@ -673,3 +673,10 @@ en el Google Sheet, sin tener que re-correr `build_v3.py`. Fórmula en `jugadore
 Columnas fórmula llevan el sufijo `(auto)` en el encabezado visible de Excel (`gf (auto)`,
 `nombre_mostrar (auto)`), igual que ya hacía v2, con encabezado gris; columnas de carga manual
 quedan en azul oscuro. `schema.py` usa los nombres limpios (sin el sufijo) como contrato.
+
+## 2026-11-29 — `goles.fuente` es opcional
+
+Atribuir la fuente de cada gol es subjetivo (¿tiro libre o rebote?, ¿jugada de abajo o pase filtrado?), así que
+dejarla vacía ya no corta el export (antes: ERROR "fuera de listas" y el deploy no publicaba). Vacío se exporta
+como `"Sin dato"`, sin warning, y el gráfico de fuentes no lo muestra. Un valor cargado que no esté en la lista
+`fuente_gol` sigue siendo ERROR (es un typo, no una falta de dato).
